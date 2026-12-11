@@ -57,3 +57,7 @@ configs/server/local.json
 
 # Local agent instructions
 /AGENTS.md
+
+# Local helper environments for the routing study
+.venv-fig/
+.venv-probe/

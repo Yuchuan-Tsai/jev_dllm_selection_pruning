@@ -1,0 +1,5 @@
+# Strong-model probe (scripts/routing.py probe-run): official provider SDKs only.
+# DeepSeek is called through its documented OpenAI-compatible endpoint with the openai SDK.
+# Installed versions are recorded per run in run-env-*.json.
+anthropic
+openai

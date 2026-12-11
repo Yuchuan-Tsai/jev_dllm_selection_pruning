@@ -1,0 +1,173 @@
+{
+  "schema_version": 1,
+  "scope": "routing_operating_points",
+  "version": "routing_v1",
+  "held_out_used_for_choice": false,
+  "thresholds": {
+    "gsm8k": {
+      "qwen3-14b": {
+        "jev@1": {
+          "match": "-inf",
+          "budget": 0.97
+        }
+      },
+      "deepseek-flash-peak": {
+        "jev@1": {
+          "match": "-inf",
+          "budget": 0.97
+        }
+      },
+      "deepseek-flash-offpeak": {
+        "jev@1": {
+          "match": "-inf",
+          "budget": 0.97
+        }
+      },
+      "claude-opus-5-5": {
+        "jev@1": {
+          "match": 0.95,
+          "budget": 0.97
+        }
+      },
+      "gpt-6.2-astra": {
+        "jev@1": {
+          "match": "-inf",
+          "budget": 0.97
+        }
+      }
+    },
+    "math": {
+      "qwen3-14b": {
+        "jev@1": {
+          "match": 0.09,
+          "budget": 0.92
+        }
+      },
+      "deepseek-flash-peak": {
+        "jev@1": {
+          "match": 0.92,
+          "budget": 0.92
+        }
+      },
+      "deepseek-flash-offpeak": {
+        "jev@1": {
+          "match": 0.92,
+          "budget": 0.92
+        }
+      },
+      "claude-opus-5-5": {
+        "jev@1": {
+          "match": 0.92,
+          "budget": 0.92
+        }
+      },
+      "gpt-6.2-astra": {
+        "jev@1": {
+          "match": 0.92,
+          "budget": 0.92
+        }
+      }
+    },
+    "mbpp": {
+      "qwen3-14b": {
+        "jev@1": {
+          "match": "-inf",
+          "budget": 0.78
+        }
+      },
+      "deepseek-flash-peak": {
+        "jev@1": {
+          "match": "-inf",
+          "budget": 0.78
+        }
+      },
+      "deepseek-flash-offpeak": {
+        "jev@1": {
+          "match": "-inf",
+          "budget": 0.78
+        }
+      },
+      "claude-opus-5-5": {
+        "jev@1": {
+          "match": 0.87,
+          "budget": 0.78
+        }
+      },
+      "gpt-6.2-astra": {
+        "jev@1": {
+          "match": 0.81,
+          "budget": 0.78
+        }
+      }
+    }
+  },
+  "rule": "escalate to the strong model when score < tau; tau chosen on all development questions",
+  "evidence": {
+    "analysis_run": "routing-analysis-20261210T024535Z-15a8f096",
+    "metrics_sha256": "82fca9ebc4cd9a4b920397e54f2880f0beb033b90a2947c7b7d32d33b7f30b16",
+    "inputs_sha256": {
+      "artifacts/downloads/hf-jd497-extracted/hosted-extension/records/week05/artifacts/runs/hosted-openai-gsm8k-20261115T012331Z-a196b1be/candidates.jsonl": "0070ad50b21659e56bcb0f711122b8875cf430c895ffe1e95058959376124f0e",
+      "artifacts/downloads/hf-jd497-extracted/hosted-extension/records/week05/artifacts/runs/hosted-openai-gsm8k-20261115T012331Z-a196b1be/costs.jsonl": "91b542951e347950331b32b0d321e1794eb8d0173cdcf3a1309d05532e4db657",
+      "artifacts/runs/routing-audited-labels-gsm8k-openai-20261209T204934Z-4a212857/evaluation_private/labels.jsonl": "8132763d7161d72a03c24452c8bd009306002809e3925535916f178650a58ba5",
+      "artifacts/runs/w4-qwen3-14b-gsm8k-20261107T021036Z-721fa2ca/candidates.jsonl": "fbd8f54f523ccbd526ce750948705e41a3e10881d5843d10f3c255355e7f5b0d",
+      "artifacts/runs/w4-qwen3-14b-gsm8k-20261107T021036Z-721fa2ca/costs.jsonl": "2d987fa79a8130321c2e1f1ee925d0c50c5b560b0535de60b6e02e30c6c3b3ea",
+      "artifacts/runs/w4-qwen3-analysis-gsm8k-20261107T061339Z-c07ca494/evaluation_private/labels.jsonl": "f08b379d662c27b016708d7394630fe88887aa9c53278775a02fdf5a79b4614f",
+      "data/processed/gsm8k-w2dev.json": "6f524234d29cb0e2e27cbe96ea6bb7dbf96fcc12d09548b270cb23e5aa5fe303",
+      "prompts/generation_math.txt": "03a3066561cc06f1621d0d098b2cd1835dfa30dfbab9f52d627661b4e1a3dc72",
+      "artifacts/downloads/hf-jd497-extracted/hosted-extension/records/week05/artifacts/runs/hosted-deepseek-gsm8k-20261115T012331Z-591bfb51/candidates.jsonl": "109f5ddba41b83c3010ed51277f3978954d7aa5be9532ca9b5d3216e5c620735",
+      "artifacts/downloads/hf-jd497-extracted/hosted-extension/records/week05/artifacts/runs/hosted-deepseek-gsm8k-20261115T012331Z-591bfb51/costs.jsonl": "1eccf83523f9621161595e740f1339c2e8cf2d81327a02de39a54e7885a86d3b",
+      "artifacts/downloads/hf-jd497-extracted/hosted-extension/records/week05/artifacts/runs/hosted-prelabels-deepseek-gsm8k-20261115T011029Z-f42e7e54/evaluation_private/labels.jsonl": "da6e5bafc5ab4bf61a9b1aa1136b19c854b20dac7c02469847919d49bdbbc909",
+      "artifacts/runs/strong-probe-20261210T021043Z-d7e6d38b/pools/claude-opus-5-5/gsm8k/candidates.jsonl": "ce51f89f0b26195096b4d7bb8079316612e7fcba87b438edc02392aa6c12290c",
+      "artifacts/runs/strong-probe-20261210T021043Z-d7e6d38b/pools/claude-opus-5-5/gsm8k/costs.jsonl": "a94e9de400cdf5d68ee758d39415bc106f544f2d45c70be9d067b9857f4ae1c9",
+      "artifacts/runs/strong-probe-20261210T021043Z-d7e6d38b/pools/claude-opus-5-5/gsm8k/evaluation_private/labels.jsonl": "b1537199b3baa40f1254f35412f53cf3169945bcd8a43c126288692366fbfc25",
+      "artifacts/runs/strong-probe-20261210T021043Z-d7e6d38b/pools/gpt-6.2-astra/gsm8k/candidates.jsonl": "6345649a97d1e4214072ec9266d6d7f5a80bcc74204c96b96edfb1ee76457bfb",
+      "artifacts/runs/strong-probe-20261210T021043Z-d7e6d38b/pools/gpt-6.2-astra/gsm8k/costs.jsonl": "d8614a456184d63fc218f547530a6f263ef8e71feef4ed6ae398b12b76c4b88b",
+      "artifacts/runs/strong-probe-20261210T021043Z-d7e6d38b/pools/gpt-6.2-astra/gsm8k/evaluation_private/labels.jsonl": "6d5a612f0c8964288ffe6481629cb116c871318dc88e7ec16ec981de315a8211",
+      "artifacts/downloads/hf-jd497-extracted/hosted-extension/records/week05/artifacts/runs/hosted-openai-math-20261115T012331Z-53212946/candidates.jsonl": "2aa1edafbe335181f06d36407dc7c8d3e5d086aaf1cb23001375304214229f1a",
+      "artifacts/downloads/hf-jd497-extracted/hosted-extension/records/week05/artifacts/runs/hosted-openai-math-20261115T012331Z-53212946/costs.jsonl": "4e7fd444b3df7510dde940df44fbf72959baaa7c6925df09f9157771bfd742cb",
+      "artifacts/downloads/hf-jd497-extracted/hosted-extension/records/week05/artifacts/runs/hosted-prelabels-openai-math-20261115T011850Z-38351340/evaluation_private/labels.jsonl": "570e704f5667556610780533fccc2dee8a9fc79a9fec13b401c37f17aa812e77",
+      "artifacts/runs/w4-qwen3-14b-math-20261107T073720Z-24cc4444/candidates.jsonl": "d77f6d349152c8e50ada41d02bacda4fd40db118d559516aca349921ab2c6ec5",
+      "artifacts/runs/w4-qwen3-14b-math-20261107T073720Z-24cc4444/costs.jsonl": "917191e05f93c80e203f6d929d956709a7252853999afe3ee23439dd4b430d13",
+      "artifacts/runs/w4-qwen3-analysis-math-20261110T030522Z-cbeddaa0/evaluation_private/labels.jsonl": "b6079077eae24c5d938b85e3ace72587ed75a4719f28338fd4a54cdd43c57d7b",
+      "data/processed/math-w2dev.json": "460dd2abedd6f109e0ca4891ad5b122da1194965da52ad5407316269a5437a78",
+      "artifacts/downloads/hf-jd497-extracted/hosted-extension/records/week05/artifacts/runs/hosted-deepseek-math-20261115T012331Z-d2cd78e1/candidates.jsonl": "6eedd5866e14ce42ade0db90b98074bdc7fe6ba1bf6d5699945f9a7b6c54abf2",
+      "artifacts/downloads/hf-jd497-extracted/hosted-extension/records/week05/artifacts/runs/hosted-deepseek-math-20261115T012331Z-d2cd78e1/costs.jsonl": "9cfa15b53ec6e30ef5e7740e822fcfc9614291bd045e1701383f5b201c05a4ca",
+      "artifacts/downloads/hf-jd497-extracted/hosted-extension/records/week05/artifacts/runs/hosted-prelabels-deepseek-math-20261115T011837Z-254eb58a/evaluation_private/labels.jsonl": "35a8b778057fe36d05f9cf020f89b4c5b3e6cec640297d3458e38f2fcd642350",
+      "artifacts/runs/strong-probe-20261210T021043Z-d7e6d38b/pools/claude-opus-5-5/math/candidates.jsonl": "c3cd1fed59b91d91412cad8deb4ad6f83c5eac6ce169e37b95b96d3a76114cfd",
+      "artifacts/runs/strong-probe-20261210T021043Z-d7e6d38b/pools/claude-opus-5-5/math/costs.jsonl": "871afdefd392b57bcf03545fc3a2f6459dabd61cb3dfd2873ebf0b4fee1b4bcc",
+      "artifacts/runs/strong-probe-20261210T021043Z-d7e6d38b/pools/claude-opus-5-5/math/evaluation_private/labels.jsonl": "c1ea753746a62bf131a31ec107670eb04f42732f84cb4b3058b3a924fe4e6fa5",
+      "artifacts/runs/strong-probe-20261210T021043Z-d7e6d38b/pools/gpt-6.2-astra/math/candidates.jsonl": "699b2c024d2a3246572b07c976d3f6551c78274e117f9f319f8b118a71aa7e16",
+      "artifacts/runs/strong-probe-20261210T021043Z-d7e6d38b/pools/gpt-6.2-astra/math/costs.jsonl": "af11fb02e582d4bf478629a0be60c5668457769ef8824b43b67ff16e275f17fa",
+      "artifacts/runs/strong-probe-20261210T021043Z-d7e6d38b/pools/gpt-6.2-astra/math/evaluation_private/labels.jsonl": "79678c91dba6bdb753895850d37d89892f4d97e5c232b9a83ef8ec75152639ab",
+      "artifacts/downloads/hf-jd497-extracted/hosted-extension/records/week05/artifacts/runs/hosted-openai-mbpp-20261115T012332Z-32cd8ff6/candidates.jsonl": "f611fa75d3b0ebdaaa4ab0dd261dd654d8709dccb622570ef6539b7c574c137c",
+      "artifacts/downloads/hf-jd497-extracted/hosted-extension/records/week05/artifacts/runs/hosted-openai-mbpp-20261115T012332Z-32cd8ff6/costs.jsonl": "c95090f26a44795d8447ce70e4287cbb025d9f250fee4c8c5d0a45f364d5fc7a",
+      "artifacts/downloads/hf-jd497-extracted/hosted-extension/records/week05/artifacts/runs/hosted-prelabels-openai-mbpp-20261115T012555Z-6c7a03b6/evaluation_private/labels.jsonl": "8822744935081c42955ea75e13ac5efdf6acb751f2903f5085fc0f65756b9c64",
+      "artifacts/runs/w4-qwen3-14b-mbpp-20261108T053157Z-682d3c89/candidates.jsonl": "1afacb0f54d507d878be3fcf21fd26c02bb8eaa821e478adb893c696a89ccf0b",
+      "artifacts/runs/w4-qwen3-14b-mbpp-20261108T053157Z-682d3c89/costs.jsonl": "15646c93ea34383f3ef532f5cb5fe593974aeeacce05c5dd94af9166fc211b8c",
+      "artifacts/runs/w4-qwen3-analysis-mbpp-20261110T023309Z-dc0cb3bf/evaluation_private/labels.jsonl": "e19b69313298c2cf5d1e03470cc16e18dec42767081dd26c0a4e0342d964233d",
+      "data/processed/mbpp-w2dev.json": "f56af9cce54f28aee8b6b05b02f4080024a6a7ecf8193133a53c6cb9a4540e2c",
+      "prompts/generation_code.txt": "7b3c3996af8c05d4155331a3236846e6515011bc4385a4953753065cc6d13cc4",
+      "artifacts/downloads/hf-jd497-extracted/hosted-extension/records/week05/artifacts/runs/hosted-deepseek-mbpp-20261115T012331Z-ab9232ca/candidates.jsonl": "e65ed4c3ccaaea8c14ecd870aa7060cf5b7b581c45f121cef66253f1dbf76021",
+      "artifacts/downloads/hf-jd497-extracted/hosted-extension/records/week05/artifacts/runs/hosted-deepseek-mbpp-20261115T012331Z-ab9232ca/costs.jsonl": "e97177b6efc11241bf9dde14b5686e67df1aeb59c1d973424e3acde124756cf3",
+      "artifacts/downloads/hf-jd497-extracted/hosted-extension/records/week05/artifacts/runs/hosted-prelabels-deepseek-mbpp-20261115T012413Z-8168d53e/evaluation_private/labels.jsonl": "5897dc211a9e557f20669e42b70043909b94e37309868928a1b53acc01e1d2fe",
+      "artifacts/runs/strong-probe-20261210T021043Z-d7e6d38b/pools/claude-opus-5-5/mbpp/candidates.jsonl": "c35917ec6df34aa25b4401b079d6973b320bb39674432b01ccdc66b2e3e31e60",
+      "artifacts/runs/strong-probe-20261210T021043Z-d7e6d38b/pools/claude-opus-5-5/mbpp/costs.jsonl": "9218fb82706a74352452d20f734d28e24201b8fc19083dabe5326a4d0838d4e1",
+      "artifacts/runs/strong-probe-20261210T021043Z-d7e6d38b/pools/claude-opus-5-5/mbpp/evaluation_private/labels.jsonl": "9d6f0a90828878a2f88531efc0e997570c50e8862103835c7f7c60a7da664aa5",
+      "artifacts/runs/strong-probe-20261210T021043Z-d7e6d38b/pools/gpt-6.2-astra/mbpp/candidates.jsonl": "daa1b1d3dbf6407edcb6c06b4bdee6c194696fbb2b368569f654cfe9774c80e0",
+      "artifacts/runs/strong-probe-20261210T021043Z-d7e6d38b/pools/gpt-6.2-astra/mbpp/costs.jsonl": "4594e77f1dd95c70c031b0309f334c7c526d647cba48359a5aab41321873951b",
+      "artifacts/runs/strong-probe-20261210T021043Z-d7e6d38b/pools/gpt-6.2-astra/mbpp/evaluation_private/labels.jsonl": "3f848734eadac348d9403a67858edb35514bad2e76afe104fd7ffe11fb629884"
+    }
+  },
+  "protocol": "configs/routing/routing-protocol-v1.json",
+  "protocol_sha256": "f6d263af64e2ca367e59123786708bebc3f8219e90d54cfac245c3d87380ddbc",
+  "code_sha256": {
+    "src/jev_dllm/experiments/routing.py": "3ec3b3a27eb1ee42db502bb1e8b219c765c71da652469a7facc5b5d2f8325a6f",
+    "src/jev_dllm/experiments/routing_checkpoints.py": "eaf4d05e4e95a48eb96dc029d17ed6f3fcf600da00cab4fd319461ba8c005c5c",
+    "scripts/routing.py": "29f212c3f5518d76ff5299a94b12c84a66d49a272752d7ccdad06a916303c040"
+  },
+  "heldout_to_development": {
+    "gsm8k500": "gsm8k",
+    "math500": "math",
+    "humaneval": "mbpp"
+  }
+}

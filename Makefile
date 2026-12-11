@@ -62,6 +62,7 @@ help:
 	@echo 'Week 2 development pools and Jev interfaces: week2-help'
 	@echo 'Week 3 selector comparison: week3-help'
 	@echo 'Week 4 frozen final selector: week4-help'
+	@echo 'Routing (weak LLaDA -> Jev gate -> strong model): routing-help'
 	@echo 'Set SERVER_CONFIG to your ignored configs/server/local.json; see README.md.'
 
 setup:
@@ -688,3 +689,69 @@ PRUNING_ANALYSIS_DIRS ?=
 week4-pruning-compare:
 	@test -n "$(PRUNING_ANALYSIS_DIRS)" || (echo 'Set PRUNING_ANALYSIS_DIRS to three MATH analysis directories in any order'; exit 2)
 	$(PRUNING_PYTHON) scripts/week4_pruning.py compare --analysis-dirs $(PRUNING_ANALYSIS_DIRS)
+
+.PHONY: routing-help routing-test routing-analyze routing-freeze routing-check routing-apply routing-checkpoints routing-early-exit \
+	routing-probe-setup routing-probe-plan routing-probe-run routing-probe-label
+
+ROUTING_SOURCES ?= configs/routing/dev-sources-v1.json
+ROUTING_RECORD ?= configs/routing/routing-freeze-weak-gpt-6-luna-v2.json
+routing-help:
+	@echo 'Jev-gated routing (offline; no API calls, no GPU):'
+	@echo '  routing-test                         unit tests'
+	@echo '  routing-analyze [ROUTING_SOURCES=...] development curves, cross-fitted operating points, token-bill and GPU costs'
+	@echo '  routing-freeze ANALYSIS_DIR=...        write the versioned threshold record (never overwrites)'
+	@echo '  routing-check                        confirm the record still matches code and protocol'
+	@echo '  routing-apply HELDOUT_SOURCES=...      evaluate frozen thresholds on held-out sources'
+	@echo '  routing-checkpoints TASK=... POOL=... JEV_PLAN=... LABELS=...  Week 5 checkpoints for R3 (MATH uses MATH_PYTHON)'
+	@echo '  routing-early-exit CHECKPOINTS="gsm8k=DIR math=DIR mbpp=DIR"  R3 early exit vs plain routing'
+	@echo 'Strong-model probe (routing-probe-run is the only PAID step; keys from the environment):'
+	@echo '  routing-probe-setup                  venv with the anthropic and openai SDKs ($$(PROBE_PYTHON))'
+	@echo '  routing-probe-plan [PROBE_MODELS="a b"] [PROBE_PER_TASK=20]  fix questions and prompts, no API calls'
+	@echo '  routing-probe-run RUN_DIR=... [PROBE_LIMIT=1] [PROBE_BUDGET=15]  send unanswered requests under a hard $$ cap'
+	@echo '  routing-probe-label RUN_DIR=...       grade offline (MATH_PYTHON; MBPP needs Docker) and write summary.md'
+	@echo 'See the Routing section of README.md.'
+
+routing-test:
+	$(PYTHON) -m unittest discover -s tests -p 'test_routing.py' -v
+	$(PYTHON) -m unittest discover -s tests -p 'test_strong_probe.py' -v
+	$(PYTHON) -m unittest discover -s tests -p 'test_heldout.py' -v
+
+routing-analyze:
+	$(PYTHON) scripts/routing.py analyze --sources "$(ROUTING_SOURCES)"
+
+routing-freeze:
+	@test -n "$(ANALYSIS_DIR)" || (echo 'Set ANALYSIS_DIR to a complete routing-analysis run'; exit 2)
+	$(PYTHON) scripts/routing.py freeze --analysis-dir "$(ANALYSIS_DIR)" --record "$(ROUTING_RECORD)"
+
+routing-check:
+	$(PYTHON) scripts/routing.py check --record "$(ROUTING_RECORD)"
+
+routing-apply:
+	@test -n "$(HELDOUT_SOURCES)" || (echo 'Set HELDOUT_SOURCES to a held-out sources file'; exit 2)
+	$(PYTHON) scripts/routing.py apply --sources "$(HELDOUT_SOURCES)" --record "$(ROUTING_RECORD)"
+
+routing-checkpoints:
+	@test -n "$(TASK)" -a -n "$(POOL)" -a -n "$(JEV_PLAN)" -a -n "$(LABELS)" || (echo 'Set TASK, POOL, JEV_PLAN and LABELS'; exit 2)
+	$(PYTHON) scripts/routing.py checkpoints --task "$(TASK)" --pool "$(POOL)" --jev-plan "$(JEV_PLAN)" --labels "$(LABELS)" --math-python "$(MATH_PYTHON)"
+
+routing-early-exit:
+	@test -n "$(CHECKPOINTS)" || (echo 'Set CHECKPOINTS to task=run-directory pairs'; exit 2)
+	$(PYTHON) scripts/routing.py early-exit $(foreach c,$(CHECKPOINTS),--checkpoints $(c))
+
+PROBE_PYTHON ?= .venv-probe/bin/python
+routing-probe-setup:
+	$(PYTHON) -m venv .venv-probe
+	$(PROBE_PYTHON) -m pip install -r requirements/strong-probe.in
+	$(PROBE_PYTHON) -m pip freeze > artifacts/strong-probe-env.txt
+	@echo 'Installed; versions recorded in artifacts/strong-probe-env.txt (each probe-run also records them).'
+
+routing-probe-plan:
+	$(PYTHON) scripts/routing.py probe-plan $(foreach m,$(PROBE_MODELS),--model $(m)) $(if $(PROBE_PER_TASK),--per-task $(PROBE_PER_TASK),)
+
+routing-probe-run:
+	@test -n "$(RUN_DIR)" || (echo 'Set RUN_DIR to a strong-probe run from routing-probe-plan'; exit 2)
+	$(PROBE_PYTHON) scripts/routing.py probe-run --run-dir "$(RUN_DIR)" $(if $(PROBE_LIMIT),--limit $(PROBE_LIMIT),) $(if $(PROBE_BUDGET),--budget-usd $(PROBE_BUDGET),) $(foreach m,$(PROBE_MODELS),--model $(m))
+
+routing-probe-label:
+	@test -n "$(RUN_DIR)" || (echo 'Set RUN_DIR to a strong-probe run'; exit 2)
+	$(PYTHON) scripts/routing.py probe-label --run-dir "$(RUN_DIR)" --math-python "$(MATH_PYTHON)"

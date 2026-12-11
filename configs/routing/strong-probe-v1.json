@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "name": "strong-probe-v1",
+  "note": "Small paid probe of stronger models as the routing strong model, in plain answer mode (no thinking), matching the Week 5 hosted extension: DeepSeek thinking disabled, OpenAI reasoning_effort at its minimum (none is rejected by GPT-6.2, so low), the same prompt text and the same per-task output caps. One answer per question on a fixed subset of the development questions. Claude Opus 5.5 cannot turn thinking off (the API rejects it), so it runs at the lowest effort; Claude Sonnet 5.5 turns thinking off with thinking.type=between_tools. Prices live in routing-protocol-v1.json.",
+  "questions_per_task": 20,
+  "selection_salt": "strong-probe-v1",
+  "budget_usd": 5,
+  "tasks": {
+    "gsm8k": {
+      "questions": "data/processed/gsm8k-w2dev.json",
+      "prompt": "prompts/generation_math.txt",
+      "slot": "{question}",
+      "max_output_tokens": 2048
+    },
+    "math": {
+      "questions": "data/processed/math-w2dev.json",
+      "prompt": "prompts/generation_math.txt",
+      "slot": "{question}",
+      "max_output_tokens": 4096
+    },
+    "mbpp": {
+      "questions": "data/processed/mbpp-w2dev.json",
+      "prompt": "prompts/generation_code.txt",
+      "slot": "{problem}",
+      "max_output_tokens": 2048
+    }
+  },
+  "default_models": [
+    "deepseek-v4-pro-peak",
+    "gpt-6.2-astra",
+    "gpt-6.2-sol",
+    "claude-sonnet-5-5",
+    "claude-opus-5-5"
+  ],
+  "models": {
+    "deepseek-v4-pro-peak": {
+      "provider": "deepseek",
+      "model": "deepseek-v4-pro",
+      "thinking": "disabled",
+      "price": "deepseek-v4-pro-peak"
+    },
+    "gpt-6.2-astra": {
+      "provider": "openai",
+      "model": "gpt-6.2-astra",
+      "reasoning_effort": "low",
+      "price": "gpt-6.2-astra",
+      "note": "GPT-6.2 rejects reasoning_effort none (API: supported low/medium/high/xhigh); low is the least reasoning it allows"
+    },
+    "gpt-6.2-sol": {
+      "provider": "openai",
+      "model": "gpt-6.2-sol",
+      "reasoning_effort": "low",
+      "price": "gpt-6.2-sol",
+      "note": "GPT-6.2 rejects reasoning_effort none (API: supported low/medium/high/xhigh); low is the least reasoning it allows"
+    },
+    "claude-sonnet-5-5": {
+      "provider": "anthropic",
+      "model": "claude-sonnet-5-5",
+      "thinking": "off",
+      "price": "claude-sonnet-5-5"
+    },
+    "claude-opus-5-5": {
+      "provider": "anthropic",
+      "model": "claude-opus-5-5",
+      "thinking": "adaptive",
+      "effort": "low",
+      "price": "claude-opus-5-5",
+      "note": "Opus 5.5 rejects thinking off at every effort; low effort is the least thinking it allows"
+    }
+  }
+}

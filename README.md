@@ -551,6 +551,77 @@ ANALYSIS6=$(ls -td artifacts/runs/week4-pruning-gsm8k-analysis-* | head -1)
 make week4-pruning-compare PRUNING_ANALYSIS_DIRS="artifacts/runs/week4-pruning-gsm8k-analysis-20261108T055424Z-e3057cd8 $ANALYSIS4 $ANALYSIS6"
 ```
 
+## Routing (weak LLaDA -> Jev gate -> strong model)
+
+Offline replay of a router that returns LLaDA's answer when Jev's correctness score is at least a threshold
+and otherwise asks a strong model (R1), with Jev selection among k LLaDA answers (R2) and the Week 5
+checkpoint early exit (R3). Costs stay in separate units: `usd` is the token bill (Jev plus strong-model API
+list prices from `configs/routing/routing-protocol-v1.json`; LLaDA runs on our GPU and is not billed),
+`gpu_s` is GPU seconds and `latency` is serial seconds. Thresholds are cross-fitted on two hash folds.
+`make routing-help` lists the targets.
+
+Inputs are saved runs listed in `configs/routing/dev-sources-v1.json`. The Week 5 hosted extension and
+checkpoint data come from the private Hugging Face dataset `jd497/jev-dllm-experiments`; download
+(`hf download jd497/jev-dllm-experiments --repo-type dataset --local-dir artifacts/downloads/hf-jd497`), check
+`SHA256SUMS`, and extract each archive under `artifacts/downloads/hf-jd497-extracted/<archive name>/`.
+
+```bash
+make routing-test PYTHON=python3
+make routing-analyze PYTHON=python3                      # R1/R2 curves, operating points, summary.md
+make routing-checkpoints PYTHON=python3 TASK=gsm8k POOL=... JEV_PLAN=... LABELS=...   # once per task
+make routing-early-exit PYTHON=python3 CHECKPOINTS="gsm8k=DIR math=DIR mbpp=DIR"
+make routing-freeze PYTHON=python3 ANALYSIS_DIR=...      # writes routing-freeze-v1.json, never overwrites
+make routing-check PYTHON=python3
+```
+
+### Strong-model probe (paid)
+
+`routing-probe-run` is the only step that calls an API. It sends one answer per question for a fixed
+subset of the development questions (20 per task by default, chosen by hash) in plain answer mode, as in
+the Week 5 hosted extension: thinking off (DeepSeek `thinking: disabled`, OpenAI `reasoning_effort` at its minimum (`none`; GPT-6.2 only accepts `low` and up, so `low`),
+Claude Sonnet `thinking: between_tools`), the same prompt text and the same output caps (2048 / 4096 / 2048
+tokens). Claude Opus 5.5 cannot turn thinking off (the API rejects it), so it runs at the lowest effort.
+Before every request the worst case (prompt plus the output cap at list price) is reserved, so recorded
+spend stays under the budget (default $5 in `configs/routing/strong-probe-v1.json`). Runs resume: rerunning sends only unanswered requests. Keys are
+read from the environment and never written; raw responses are kept under `raw/` for audit.
+
+```bash
+make routing-probe-setup PYTHON=python3                  # .venv-probe with the anthropic and openai SDKs
+export ANTHROPIC_API_KEY=... OPENAI_API_KEY=... DEEPSEEK_API_KEY=...   # set in your own shell
+make routing-probe-plan PYTHON=python3                   # default: deepseek-v4-pro-peak, gpt-6.2-astra, gpt-6.2-sol, claude-sonnet-5-5, claude-opus-5-5
+RUN=$(ls -td artifacts/runs/strong-probe-* | head -1)
+make routing-probe-run RUN_DIR="$RUN" PROBE_LIMIT=1      # one question per model and task: check real spend first
+make routing-probe-run RUN_DIR="$RUN"                    # the rest, still under the budget
+make routing-probe-label PYTHON=python3 RUN_DIR="$RUN"   # MATH needs MATH_PYTHON; MBPP needs Docker running
+```
+
+`summary.md` shows each probe model's accuracy, tokens, cost and latency per task next to LLaDA, the Jev
+gate and the strong models already measured on the same questions. The graded answers are written as
+`hosted_pool` directories under `$RUN/pools/<model>/<task>/` (labels in `evaluation_private/`).
+
+### Wrap-up analyses (offline; no API calls, no GPU)
+
+These scripts replay saved records (Week 5 LLaDA trajectories with checkpoints, Jev scores, strong-model answers) and
+write `artifacts/runs/<name>-<timestamp>/` with `summary.md`. Thresholds are cross-fitted on two hash folds; intervals are
+paired bootstrap (2,000 resamples, seed 20261008).
+
+```bash
+python3 scripts/pruning_strategies.py cache        # build the Week 5 cache (needed by the scripts below)
+python3 scripts/pruning_strategies.py reproduce    # must match the Week 5 grid
+python3 scripts/pruning_strategies.py analyze      # stronger pruning strategies vs complete sampling at matched budget
+python3 scripts/pruning_figure.py --run artifacts/runs/pruning-strategies-...   # needs matplotlib
+python3 scripts/routing_pruning.py                 # R4 (pruning + selection + routing) and R3 on one source
+python3 scripts/routing_money.py                   # line A for money: free LLaDA samples, vote, agreement-aware gate
+python3 scripts/routing_early_stop.py              # R5: stop hopeless questions at a checkpoint and escalate
+python3 scripts/pruning_check_signal_by_block.py   # supporting checks (all negative), see the final report
+python3 scripts/pruning_check_within_vs_across.py
+python3 scripts/pruning_check_wide.py
+python3 scripts/pruning_check_adaptive.py
+```
+
+`scripts/routing.py`, `src/jev_dllm/experiments/routing.py` and `routing_checkpoints.py` are pinned by the freeze
+records in `configs/routing/`; `make routing-check` fails if they change.
+
 ## Repository and local files
 
 - `src/jev_dllm/`: generators, public request adapters, selectors, private evaluation and operations.

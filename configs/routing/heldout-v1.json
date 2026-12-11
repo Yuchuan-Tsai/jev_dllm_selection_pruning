@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "split": "heldout",
+  "note": "Held-out run for line B (weak GPT-6 Luna -> Jev -> strong). Same prompts and output caps as development (HumanEval uses the MBPP code prompt, as in Week 4). Luna repeats its Week 5 settings: 4 answers per question, temperature 0.7, top_p 0.8, reasoning_effort none, a fixed seed per answer (here derived from selection_salt). Strong models use the strong-probe-v1 settings. Graded with the held-out references pinned in the Week 1 manifests.",
+  "questions_per_task": "all",
+  "selection_salt": "heldout-v1",
+  "budget_usd": 18,
+  "tasks": {
+    "gsm8k500": {
+      "questions": "data/processed/gsm8k-heldout.json",
+      "prompt": "prompts/generation_math.txt",
+      "slot": "{question}",
+      "max_output_tokens": 2048,
+      "grader": "gsm8k",
+      "references": "data/private/gsm8k-heldout-references.json",
+      "references_manifest": "data/manifests/gsm8k-week01.json",
+      "development_task": "gsm8k"
+    },
+    "math500": {
+      "questions": "data/processed/math500-heldout.json",
+      "prompt": "prompts/generation_math.txt",
+      "slot": "{question}",
+      "max_output_tokens": 4096,
+      "grader": "math",
+      "references": "data/private/math500-heldout-references.json",
+      "references_manifest": "data/manifests/math500-week01.json",
+      "development_task": "math"
+    },
+    "humaneval": {
+      "questions": "data/processed/humaneval-heldout.json",
+      "prompt": "prompts/generation_code.txt",
+      "slot": "{problem}",
+      "max_output_tokens": 2048,
+      "grader": "mbpp",
+      "references": "data/private/humaneval-heldout-references.json",
+      "references_manifest": "data/manifests/humaneval-week01.json",
+      "development_task": "mbpp"
+    }
+  },
+  "default_models": [
+    "gpt-6-luna",
+    "claude-opus-5-5",
+    "gpt-6.2-astra"
+  ],
+  "models": {
+    "gpt-6-luna": {
+      "provider": "openai",
+      "model": "gpt-6-luna",
+      "price": "gpt-6-luna",
+      "reasoning_effort": "none",
+      "candidates": 4,
+      "seeded": true,
+      "sampling": {
+        "temperature": 0.7,
+        "top_p": 0.8,
+        "service_tier": "default"
+      },
+      "note": "weak model; Week 5 hosted extension settings"
+    },
+    "claude-opus-5-5": {
+      "provider": "anthropic",
+      "model": "claude-opus-5-5",
+      "thinking": "adaptive",
+      "effort": "low",
+      "price": "claude-opus-5-5",
+      "note": "Opus 5.5 rejects thinking off at every effort; low effort is the least thinking it allows"
+    },
+    "gpt-6.2-astra": {
+      "provider": "openai",
+      "model": "gpt-6.2-astra",
+      "reasoning_effort": "low",
+      "price": "gpt-6.2-astra",
+      "note": "GPT-6.2 rejects reasoning_effort none (API: supported low/medium/high/xhigh); low is the least reasoning it allows"
+    }
+  }
+}

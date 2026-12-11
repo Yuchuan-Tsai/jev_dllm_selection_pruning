@@ -1,0 +1,79 @@
+{
+ "schema_version": 1,
+ "split": "heldout",
+ "note": "Line B held-out: GPT-6 Luna (4 answers, Week 5 settings) scored by Jev with the Week 5 request template, strong models Opus 5.5 and GPT-6.2 Astra (strong-probe settings). Thresholds come from the frozen record; none is re-chosen.",
+ "tasks": {
+  "gsm8k500": {
+   "development_task": "gsm8k",
+   "weak": {
+    "format": "hosted_pool",
+    "price": "gpt-6-luna",
+    "pool": "artifacts/runs/strong-probe-20261210T021629Z-166dbf6e/pools/gpt-6-luna/gsm8k500",
+    "labels": "artifacts/runs/strong-probe-20261210T021629Z-166dbf6e/pools/gpt-6-luna/gsm8k500",
+    "jev": "artifacts/runs/jev-score-gpt-6-luna-gsm8k500-20261210T041746Z-7dc6d269"
+   },
+   "strong": {
+    "claude-opus-5-5": {
+     "format": "hosted_pool",
+     "price": "claude-opus-5-5",
+     "pool": "artifacts/runs/strong-probe-20261210T021629Z-166dbf6e/pools/claude-opus-5-5/gsm8k500",
+     "labels": "artifacts/runs/strong-probe-20261210T021629Z-166dbf6e/pools/claude-opus-5-5/gsm8k500"
+    },
+    "gpt-6.2-astra": {
+     "format": "hosted_pool",
+     "price": "gpt-6.2-astra",
+     "pool": "artifacts/runs/strong-probe-20261210T021629Z-166dbf6e/pools/gpt-6.2-astra/gsm8k500",
+     "labels": "artifacts/runs/strong-probe-20261210T021629Z-166dbf6e/pools/gpt-6.2-astra/gsm8k500"
+    }
+   }
+  },
+  "math500": {
+   "development_task": "math",
+   "weak": {
+    "format": "hosted_pool",
+    "price": "gpt-6-luna",
+    "pool": "artifacts/runs/strong-probe-20261210T021629Z-166dbf6e/pools/gpt-6-luna/math500",
+    "labels": "artifacts/runs/strong-probe-20261210T021629Z-166dbf6e/pools/gpt-6-luna/math500",
+    "jev": "artifacts/runs/jev-score-gpt-6-luna-math500-20261210T041826Z-daf1566d"
+   },
+   "strong": {
+    "claude-opus-5-5": {
+     "format": "hosted_pool",
+     "price": "claude-opus-5-5",
+     "pool": "artifacts/runs/strong-probe-20261210T021629Z-166dbf6e/pools/claude-opus-5-5/math500",
+     "labels": "artifacts/runs/strong-probe-20261210T021629Z-166dbf6e/pools/claude-opus-5-5/math500"
+    },
+    "gpt-6.2-astra": {
+     "format": "hosted_pool",
+     "price": "gpt-6.2-astra",
+     "pool": "artifacts/runs/strong-probe-20261210T021629Z-166dbf6e/pools/gpt-6.2-astra/math500",
+     "labels": "artifacts/runs/strong-probe-20261210T021629Z-166dbf6e/pools/gpt-6.2-astra/math500"
+    }
+   }
+  },
+  "humaneval": {
+   "development_task": "mbpp",
+   "weak": {
+    "format": "hosted_pool",
+    "price": "gpt-6-luna",
+    "pool": "artifacts/runs/strong-probe-20261210T021629Z-166dbf6e/pools/gpt-6-luna/humaneval",
+    "labels": "artifacts/runs/strong-probe-20261210T021629Z-166dbf6e/pools/gpt-6-luna/humaneval",
+    "jev": "artifacts/runs/jev-score-gpt-6-luna-humaneval-20261210T041903Z-9e07f571"
+   },
+   "strong": {
+    "claude-opus-5-5": {
+     "format": "hosted_pool",
+     "price": "claude-opus-5-5",
+     "pool": "artifacts/runs/strong-probe-20261210T021629Z-166dbf6e/pools/claude-opus-5-5/humaneval",
+     "labels": "artifacts/runs/strong-probe-20261210T021629Z-166dbf6e/pools/claude-opus-5-5/humaneval"
+    },
+    "gpt-6.2-astra": {
+     "format": "hosted_pool",
+     "price": "gpt-6.2-astra",
+     "pool": "artifacts/runs/strong-probe-20261210T021629Z-166dbf6e/pools/gpt-6.2-astra/humaneval",
+     "labels": "artifacts/runs/strong-probe-20261210T021629Z-166dbf6e/pools/gpt-6.2-astra/humaneval"
+    }
+   }
+  }
+ }
+}

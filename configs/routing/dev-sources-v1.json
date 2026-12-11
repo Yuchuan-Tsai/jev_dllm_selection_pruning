@@ -1,0 +1,162 @@
+{
+ "schema_version": 1,
+ "split": "development",
+ "note": "Paths are project-relative saved runs (results archives, not in Git). Hosted strong models come from the Week 5 hosted extension (Hugging Face dataset jd497/jev-dllm-experiments, archives/hosted-extension.tar.gz); GSM8K labels for LLaDA and GPT-6 Luna use the Week 5 formatting-only audit (routing audit-labels). Qwen3-14B runs on our own A800 like LLaDA (billing: gpu): no token bill, GPU seconds only.",
+ "tasks": {
+  "gsm8k": {
+   "weak": {
+    "pool": "artifacts/downloads/lab/w2pool-gsm8k-20261026T204300Z-2603fbb3",
+    "labels": "artifacts/runs/routing-audited-labels-gsm8k-llada-20261209T204934Z-fd9fe69e",
+    "jev": "artifacts/runs/week2-jev-gsm8k-plan-20261028T060226Z-b1967251/live",
+    "judges": {
+     "qwen_judge": "artifacts/downloads/lab/w3judge-gsm8k-20261028T185118Z-36648b1f",
+     "prm": "artifacts/downloads/lab/w3prm-gsm8k-20261028T185817Z-93620d7c"
+    }
+   },
+   "strong": {
+    "qwen3-14b": {
+     "format": "local_pool",
+     "price": "qwen3-14b",
+     "pool": "artifacts/runs/w4-qwen3-14b-gsm8k-20261107T021036Z-721fa2ca",
+     "labels": "artifacts/runs/w4-qwen3-analysis-gsm8k-20261107T061339Z-c07ca494",
+     "questions": "data/processed/gsm8k-w2dev.json",
+     "prompt": "prompts/generation_math.txt",
+     "billing": "gpu"
+    },
+    "deepseek-flash-peak": {
+     "format": "hosted_pool",
+     "price": "deepseek-flash-peak",
+     "pool": "artifacts/downloads/hf-jd497-extracted/hosted-extension/records/week05/artifacts/runs/hosted-deepseek-gsm8k-20261115T012331Z-591bfb51",
+     "labels": "artifacts/downloads/hf-jd497-extracted/hosted-extension/records/week05/artifacts/runs/hosted-prelabels-deepseek-gsm8k-20261115T011029Z-f42e7e54"
+    },
+    "deepseek-flash-offpeak": {
+     "format": "hosted_pool",
+     "price": "deepseek-flash-offpeak",
+     "pool": "artifacts/downloads/hf-jd497-extracted/hosted-extension/records/week05/artifacts/runs/hosted-deepseek-gsm8k-20261115T012331Z-591bfb51",
+     "labels": "artifacts/downloads/hf-jd497-extracted/hosted-extension/records/week05/artifacts/runs/hosted-prelabels-deepseek-gsm8k-20261115T011029Z-f42e7e54"
+    },
+    "gpt-6-luna": {
+     "format": "hosted_pool",
+     "price": "gpt-6-luna",
+     "pool": "artifacts/downloads/hf-jd497-extracted/hosted-extension/records/week05/artifacts/runs/hosted-openai-gsm8k-20261115T012331Z-a196b1be",
+     "labels": "artifacts/runs/routing-audited-labels-gsm8k-openai-20261209T204934Z-4a212857"
+    },
+    "claude-opus-5-5": {
+     "format": "hosted_pool",
+     "price": "claude-opus-5-5",
+     "pool": "artifacts/runs/strong-probe-20261210T021043Z-d7e6d38b/pools/claude-opus-5-5/gsm8k",
+     "labels": "artifacts/runs/strong-probe-20261210T021043Z-d7e6d38b/pools/claude-opus-5-5/gsm8k"
+    },
+    "gpt-6.2-astra": {
+     "format": "hosted_pool",
+     "price": "gpt-6.2-astra",
+     "pool": "artifacts/runs/strong-probe-20261210T021043Z-d7e6d38b/pools/gpt-6.2-astra/gsm8k",
+     "labels": "artifacts/runs/strong-probe-20261210T021043Z-d7e6d38b/pools/gpt-6.2-astra/gsm8k"
+    }
+   }
+  },
+  "math": {
+   "weak": {
+    "pool": "artifacts/downloads/lab/w2pool-math-20261026T204300Z-10703977",
+    "labels": "artifacts/runs/w2labels-math-20261028T040147Z-8ed63234",
+    "jev": "artifacts/runs/week2-jev-math-plan-20261028T060228Z-c3f2b349/live",
+    "judges": {
+     "qwen_judge": "artifacts/downloads/lab/w3judge-math-20261028T185329Z-cd46fa00",
+     "prm": "artifacts/downloads/lab/w3prm-math-20261028T190019Z-47489f2f"
+    }
+   },
+   "strong": {
+    "qwen3-14b": {
+     "format": "local_pool",
+     "price": "qwen3-14b",
+     "pool": "artifacts/runs/w4-qwen3-14b-math-20261107T073720Z-24cc4444",
+     "labels": "artifacts/runs/w4-qwen3-analysis-math-20261110T030522Z-cbeddaa0",
+     "questions": "data/processed/math-w2dev.json",
+     "prompt": "prompts/generation_math.txt",
+     "billing": "gpu"
+    },
+    "deepseek-flash-peak": {
+     "format": "hosted_pool",
+     "price": "deepseek-flash-peak",
+     "pool": "artifacts/downloads/hf-jd497-extracted/hosted-extension/records/week05/artifacts/runs/hosted-deepseek-math-20261115T012331Z-d2cd78e1",
+     "labels": "artifacts/downloads/hf-jd497-extracted/hosted-extension/records/week05/artifacts/runs/hosted-prelabels-deepseek-math-20261115T011837Z-254eb58a"
+    },
+    "deepseek-flash-offpeak": {
+     "format": "hosted_pool",
+     "price": "deepseek-flash-offpeak",
+     "pool": "artifacts/downloads/hf-jd497-extracted/hosted-extension/records/week05/artifacts/runs/hosted-deepseek-math-20261115T012331Z-d2cd78e1",
+     "labels": "artifacts/downloads/hf-jd497-extracted/hosted-extension/records/week05/artifacts/runs/hosted-prelabels-deepseek-math-20261115T011837Z-254eb58a"
+    },
+    "gpt-6-luna": {
+     "format": "hosted_pool",
+     "price": "gpt-6-luna",
+     "pool": "artifacts/downloads/hf-jd497-extracted/hosted-extension/records/week05/artifacts/runs/hosted-openai-math-20261115T012331Z-53212946",
+     "labels": "artifacts/downloads/hf-jd497-extracted/hosted-extension/records/week05/artifacts/runs/hosted-prelabels-openai-math-20261115T011850Z-38351340"
+    },
+    "claude-opus-5-5": {
+     "format": "hosted_pool",
+     "price": "claude-opus-5-5",
+     "pool": "artifacts/runs/strong-probe-20261210T021043Z-d7e6d38b/pools/claude-opus-5-5/math",
+     "labels": "artifacts/runs/strong-probe-20261210T021043Z-d7e6d38b/pools/claude-opus-5-5/math"
+    },
+    "gpt-6.2-astra": {
+     "format": "hosted_pool",
+     "price": "gpt-6.2-astra",
+     "pool": "artifacts/runs/strong-probe-20261210T021043Z-d7e6d38b/pools/gpt-6.2-astra/math",
+     "labels": "artifacts/runs/strong-probe-20261210T021043Z-d7e6d38b/pools/gpt-6.2-astra/math"
+    }
+   }
+  },
+  "mbpp": {
+   "weak": {
+    "pool": "artifacts/downloads/lab/w2pool-mbpp-20261026T204300Z-be26614d",
+    "labels": "artifacts/runs/w2labels-mbpp-20261028T042046Z-654ffad1",
+    "jev": "artifacts/runs/week2-jev-mbpp-plan-20261028T060233Z-a519b440/live-continued",
+    "judges": {
+     "qwen_judge": "artifacts/downloads/lab/w3judge-mbpp-20261028T185622Z-52f0073b"
+    }
+   },
+   "strong": {
+    "qwen3-14b": {
+     "format": "local_pool",
+     "price": "qwen3-14b",
+     "pool": "artifacts/runs/w4-qwen3-14b-mbpp-20261108T053157Z-682d3c89",
+     "labels": "artifacts/runs/w4-qwen3-analysis-mbpp-20261110T023309Z-dc0cb3bf",
+     "questions": "data/processed/mbpp-w2dev.json",
+     "prompt": "prompts/generation_code.txt",
+     "billing": "gpu"
+    },
+    "deepseek-flash-peak": {
+     "format": "hosted_pool",
+     "price": "deepseek-flash-peak",
+     "pool": "artifacts/downloads/hf-jd497-extracted/hosted-extension/records/week05/artifacts/runs/hosted-deepseek-mbpp-20261115T012331Z-ab9232ca",
+     "labels": "artifacts/downloads/hf-jd497-extracted/hosted-extension/records/week05/artifacts/runs/hosted-prelabels-deepseek-mbpp-20261115T012413Z-8168d53e"
+    },
+    "deepseek-flash-offpeak": {
+     "format": "hosted_pool",
+     "price": "deepseek-flash-offpeak",
+     "pool": "artifacts/downloads/hf-jd497-extracted/hosted-extension/records/week05/artifacts/runs/hosted-deepseek-mbpp-20261115T012331Z-ab9232ca",
+     "labels": "artifacts/downloads/hf-jd497-extracted/hosted-extension/records/week05/artifacts/runs/hosted-prelabels-deepseek-mbpp-20261115T012413Z-8168d53e"
+    },
+    "gpt-6-luna": {
+     "format": "hosted_pool",
+     "price": "gpt-6-luna",
+     "pool": "artifacts/downloads/hf-jd497-extracted/hosted-extension/records/week05/artifacts/runs/hosted-openai-mbpp-20261115T012332Z-32cd8ff6",
+     "labels": "artifacts/downloads/hf-jd497-extracted/hosted-extension/records/week05/artifacts/runs/hosted-prelabels-openai-mbpp-20261115T012555Z-6c7a03b6"
+    },
+    "claude-opus-5-5": {
+     "format": "hosted_pool",
+     "price": "claude-opus-5-5",
+     "pool": "artifacts/runs/strong-probe-20261210T021043Z-d7e6d38b/pools/claude-opus-5-5/mbpp",
+     "labels": "artifacts/runs/strong-probe-20261210T021043Z-d7e6d38b/pools/claude-opus-5-5/mbpp"
+    },
+    "gpt-6.2-astra": {
+     "format": "hosted_pool",
+     "price": "gpt-6.2-astra",
+     "pool": "artifacts/runs/strong-probe-20261210T021043Z-d7e6d38b/pools/gpt-6.2-astra/mbpp",
+     "labels": "artifacts/runs/strong-probe-20261210T021043Z-d7e6d38b/pools/gpt-6.2-astra/mbpp"
+    }
+   }
+  }
+ }
+}

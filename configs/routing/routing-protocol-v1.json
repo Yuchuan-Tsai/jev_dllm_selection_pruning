@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "name": "routing-protocol-v1",
+  "note": "Fixed before any held-out routing result. Prices are list prices checked 2026-12-09 from the cited pages; they are planning inputs, not invoices. The weak model (LLaDA) runs on our own GPU and is not billed per token; its cost is reported in GPU seconds.",
+  "jev_price": "jev-1.13.0",
+  "usd_per_million_tokens": {
+    "jev-1.13.0": {
+      "input": 0.042,
+      "output": 0.0,
+      "source": "https://www.eesel.ai/blog/typesafe-jev-pricing"
+    },
+    "qwen3-14b": {
+      "input": 0.12,
+      "output": 0.24,
+      "source": "https://pricepertoken.com/pricing-page/model/qwen-qwen3-14b"
+    },
+    "deepseek-flash-peak": {
+      "input": 0.3,
+      "output": 1.2,
+      "source": "https://www.morphllm.com/deepseek-api"
+    },
+    "deepseek-flash-offpeak": {
+      "input": 0.15,
+      "output": 0.6,
+      "source": "https://www.morphllm.com/deepseek-api",
+      "note": "Week 5 records' provider estimated_charge equals 1 CNY input / 4 CNY output per million tokens, close to this off-peak USD price; peak is reported as the conservative case."
+    },
+    "gpt-6-luna": {
+      "input": 0.1,
+      "output": 0.5,
+      "source": "https://modelpricing.ai/models/openai/gpt-6-luna"
+    },
+    "claude-opus-5-5": {
+      "input": 4.0,
+      "output": 20.0,
+      "source": "Anthropic first-party API price table (claude-api reference, cached 2026-11-03); thinking tokens bill as output"
+    },
+    "claude-sonnet-5-5": {
+      "input": 2.0,
+      "output": 10.0,
+      "source": "Anthropic first-party API price table (claude-api reference, cached 2026-11-03); thinking tokens bill as output"
+    },
+    "gpt-6.2-astra": {
+      "input": 8.0,
+      "output": 40.0,
+      "source": "https://developers.openai.com/api/docs/pricing (standard tier, <=272K input)"
+    },
+    "gpt-6.2-sol": {
+      "input": 2.0,
+      "output": 10.0,
+      "source": "https://developers.openai.com/api/docs/pricing (standard tier, <=272K input)"
+    },
+    "deepseek-v4-pro-peak": {
+      "input": 1.32,
+      "output": 3.96,
+      "source": "https://api-docs.deepseek.com/quick_start/pricing (cache-miss input, peak hours)"
+    },
+    "deepseek-v4-pro-offpeak": {
+      "input": 0.66,
+      "output": 1.98,
+      "source": "https://api-docs.deepseek.com/quick_start/pricing (cache-miss input, off-peak hours)"
+    }
+  },
+  "accuracy_loss_tolerance": 0.01,
+  "budget_escalation_rate": 0.3,
+  "price_multiples": [
+    0.5,
+    1,
+    2,
+    3,
+    5,
+    10,
+    30
+  ],
+  "systems": [
+    "jev@1",
+    "jev@4",
+    "jev@8",
+    "confidence@1",
+    "consistency@4",
+    "consistency@8",
+    "qwen_judge@1",
+    "prm@1",
+    "oracle@1"
+  ]
+}
